@@ -71,9 +71,9 @@
 
 | | |
 |---|---|
-| **Backend** | <img src="https://skillicons.dev/icons?i=python,fastapi,cs,dotnet" height="40"/> &nbsp; SQLAlchemy, Alembic, ASP.NET Core, EF Core |
+| **Backend** | <img src="https://skillicons.dev/icons?i=python,fastapi,cs,dotnet" height="40"/> &nbsp; + SQLAlchemy, Alembic, EF Core |
 | **Database** | <img src="https://skillicons.dev/icons?i=postgres,redis,supabase" height="40"/> |
-| **Infra** | <img src="https://skillicons.dev/icons?i=aws,docker,nginx,githubactions" height="40"/> &nbsp; EC2, Docker Compose, Let's Encrypt |
+| **Infra** | <img src="https://skillicons.dev/icons?i=aws,docker,nginx,githubactions" height="40"/> &nbsp; + Let's Encrypt |
 | **써본 적 있음** | <img src="https://skillicons.dev/icons?i=react,ts" height="40"/> |
 | **Collaboration** | <img src="https://skillicons.dev/icons?i=git,github,discord" height="40"/> |
 
