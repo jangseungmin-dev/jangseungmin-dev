@@ -20,11 +20,15 @@
 
 ### [EV Flow](https://github.com/2026-Capstone4/ev-flow)
 
+<img src="assets/ev-flow-icon.png" width="88" align="left" alt="EV Flow 앱 아이콘" />
+
 `2026.09 ~` `캡스톤 4인 팀` `백엔드, 인프라, 데이터 수집 담당`
 
 공공 API의 충전기 상태를 5분마다 모아 혼잡도를 예측하고, 덜 기다리는 충전소를 추천하는 서비스입니다.
 iOS 앱은 [App Store](https://apps.apple.com/kr/app/id6838172836)에, 웹은 [evflowkr.app](https://evflowkr.app)에 출시했습니다.
 저는 데이터가 들어와서 앱에 닿기까지의 뒷단 전체를 맡았습니다.
+
+<br clear="left"/>
 
 **만든 것**
 
