@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F766E,100:0EA5E9&height=180&section=header&text=Seungmin%20Jang&fontSize=44&fontColor=ffffff&fontAlignY=36&desc=Backend%20%26%20Infra%20Developer&descSize=18&descAlignY=56" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F766E,100:0EA5E9&height=180&section=header&text=Seungmin%20Jang&fontSize=44&fontColor=ffffff&fontAlignY=36&desc=Backend%20%26amp%3B%20Infra%20Developer&descSize=18&descAlignY=56" width="100%" />
 
 **데이터 수집부터 배포까지, 서비스가 멈추지 않게 뒷단을 만드는 백엔드 개발자입니다.**
 
