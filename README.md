@@ -25,8 +25,10 @@
 `2026.09 ~` `캡스톤 4인 팀` `백엔드, 인프라, 데이터 수집 담당`
 
 공공 API의 충전기 상태를 5분마다 모아 혼잡도를 예측하고, 덜 기다리는 충전소를 추천하는 서비스입니다.
-iOS 앱은 [App Store](https://apps.apple.com/kr/app/id6838172836)에, 웹은 [evflowkr.app](https://evflowkr.app)에 출시했습니다.
+iOS 앱은 App Store에, 웹은 evflowkr.app에 출시했습니다.
 저는 데이터가 들어와서 앱에 닿기까지의 뒷단 전체를 맡았습니다.
+
+[![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/kr/app/id6838172836) [![웹](https://img.shields.io/badge/evflowkr.app-0EA5E9?style=flat-square&logo=googlechrome&logoColor=white)](https://evflowkr.app) [![GitHub 저장소](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/2026-Capstone4/ev-flow)
 
 <br clear="left"/>
 
@@ -56,6 +58,8 @@ iOS 앱은 [App Store](https://apps.apple.com/kr/app/id6838172836)에, 웹은 [e
 
 스마트 쓰레기통의 적재율과 수거 트럭을 모니터링하는 관제 대시보드입니다.
 ASP.NET Core Blazor로 만들고 Supabase에서 데이터를 읽으며, Unity WebGL 시뮬레이션을 화면 안에 띄웁니다.
+
+[![GitHub 저장소](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/jangseungmin-dev/smartbin-web)
 
 - Supabase를 연동하고 대시보드, 쓰레기통, 수거 트럭 목록과 상세 페이지 구현
 - 페이지를 옮겨도 Unity가 다시 로드되지 않도록 iframe 하나를 앱 전체에서 유지하고 페이지마다 위치만 옮겨 붙임. 상세 페이지에 들어가면 해당 쓰레기통이나 트럭으로 카메라 이동
