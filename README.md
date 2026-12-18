@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F766E,100:0EA5E9&height=180&section=header&text=Seungmin%20Jang&fontSize=44&fontColor=ffffff&fontAlignY=36&desc=Backend%20%26amp%3B%20Infra%20Developer&descSize=18&descAlignY=56" width="100%" />
+# Seungmin Jang
 
-**데이터 수집부터 배포까지, 서비스가 멈추지 않게 뒷단을 만드는 백엔드 개발자입니다.**
+<img src="https://readme-typing-svg.demolab.com/?font=Noto+Sans+KR&weight=700&size=28&duration=2800&pause=1200&color=0EA5E9&center=true&vCenter=true&width=640&height=70&lines=Backend%20%26%20Infra%20Developer;%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%88%98%EC%A7%91%EB%B6%80%ED%84%B0%20%EB%B0%B0%ED%8F%AC%EA%B9%8C%EC%A7%80;%EC%84%9C%EB%B9%84%EC%8A%A4%EA%B0%80%20%EB%A9%88%EC%B6%94%EC%A7%80%20%EC%95%8A%EA%B2%8C" alt="Backend &amp; Infra Developer, 데이터 수집부터 배포까지, 서비스가 멈추지 않게" />
 
 </div>
 
@@ -89,5 +89,3 @@
 
 <a href="https://apps.apple.com/kr/app/id6838172836"><img src="https://img.shields.io/badge/EV_Flow_App_Store-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"/></a>
 <a href="https://evflowkr.app"><img src="https://img.shields.io/badge/EV_Flow_Web-0F766E?style=for-the-badge&logoColor=white"/></a>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F766E,100:0EA5E9&height=100&section=footer" width="100%" />
