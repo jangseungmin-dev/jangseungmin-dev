@@ -6,86 +6,60 @@
 
 </div>
 
-<br/>
+## 소개
 
-## About
+서비스의 뒷단을 만드는 백엔드 개발자입니다. 세종대학교에서 컴퓨터공학을 공부했습니다.
 
-세종대학교에서 컴퓨터공학을 공부했습니다.<br>
-캡스톤 프로젝트 **EV Flow**에서 백엔드, 인프라, 데이터 수집을 맡아 iOS 앱 출시까지 함께했습니다.<br>
-공공 API에서 데이터를 모으는 수집기부터 API 서버, 배포, 운영 알림까지 서비스의 뒷단을 직접 만들고 운영하고 있습니다.
+- **수집**: 공공 API에서 데이터를 꾸준히 모으는 수집기를 만듭니다.
+- **서버**: FastAPI로 API를 만들고, 느려지면 인덱스와 캐시로 고칩니다.
+- **운영**: Docker와 Nginx로 배포하고, 실패하면 바로 알 수 있게 알림을 붙입니다.
 
-만든 다음의 운영까지 챙기는 편입니다. 수집이 실패하면 바로 알 수 있게 알림을 붙이고, 느려지면 원인을 찾아 고칩니다.
-다른 팀과 일할 때는 같은 기준으로 확인할 수 있게 연동 규칙을 맞춥니다.
+지금은 캡스톤 프로젝트 **EV Flow**의 서버를 운영하고 있습니다.
 
-<br/>
+## 프로젝트
 
-## Projects
+### [EV Flow](https://github.com/2026-Capstone4/ev-flow)
 
-### <img src="assets/ev-flow-icon.png" width="32" align="top" /> EV Flow — AI 전기차 충전소 추천 앱
+`2026.09 ~` `캡스톤 4인 팀` `백엔드, 인프라, 데이터 수집 담당`
 
-실시간 충전기 상태로 15분, 30분 뒤 혼잡도를 예측해서, 지금 가면 덜 기다리는 충전소를 추천합니다.
+공공 API의 충전기 상태를 5분마다 모아 혼잡도를 예측하고, 덜 기다리는 충전소를 추천하는 서비스입니다.
+iOS 앱은 [App Store](https://apps.apple.com/kr/app/id6838172836)에, 웹은 [evflowkr.app](https://evflowkr.app)에 출시했습니다.
+저는 데이터가 들어와서 앱에 닿기까지의 뒷단 전체를 맡았습니다.
 
-| | |
+**만든 것**
+
+- **수집기**: 예측 대상인 마포구 급속 충전소 66곳, 지도에 실시간으로 보여주는 서울 급속 충전기 약 3,500기, 전국 고속도로 휴게소 충전기의 상태를 모아 PostgreSQL에 저장
+- **API 서버**: FastAPI로 충전소 조회, 추천, 길찾기, 운영자 대시보드 API 구현
+- **예측 연동**: 수집 회차마다 체크포인트를 갱신하는 producer를 만들고, AI 팀 모델(XGBoost)의 예측 결과를 Redis에 저장해 API가 바로 읽게 함
+- **배포**: Docker Compose와 Nginx로 AWS EC2에 배포, Let's Encrypt로 HTTPS 적용, GitHub Actions로 PR 검사
+
+**부딪힌 문제와 해결**
+
+| 문제 | 해결 |
 |---|---|
-| **형태** | 캡스톤 팀 프로젝트 (백엔드 1명, 프론트엔드 1명, AI 2명), 2026.09 ~ |
-| **역할** | 백엔드, 인프라, 데이터 수집 |
-| **상태** | iOS App Store 출시, 웹 서비스 운영 중 |
-| **Stack** | Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, Docker Compose, Nginx, AWS EC2, GitHub Actions |
-| **Links** | [App Store](https://apps.apple.com/kr/app/id6838172836), [Web](https://evflowkr.app), [Repository](https://github.com/2026-Capstone4/ev-flow) |
+| 공공 API가 늦게 응답하거나 504를 돌려줘 수집이 실패하는 회차가 생김 | 타임아웃을 10초에서 30초로 늘리고 504면 한 번 재시도. 실패한 회차는 결측으로 기록하고, 3회 연속 실패하거나 15분 동안 성공이 없으면 Discord로 알림 |
+| 운영자 대시보드가 느림 | 로그 테이블에 수집 시각 인덱스를 추가하고 집계 쿼리를 수정. 지난 시간대 집계는 Redis에 저장해 진행 중인 시간대만 DB에서 계산 |
+| 충전소 목록을 요청마다 새로 만들고 Nginx가 매번 압축함 | 같은 수집 회차면 30초 동안 응답과 gzip 압축본을 캐시해 재사용 |
+| 외부 길찾기 API 호출이 늘면 무료 사용량을 넘을 수 있음 | IP별 호출 제한과 하루 호출 예산을 두고, 팀과 함께 무료 사용량이 더 큰 카카오모빌리티로 옮김 |
+| DB 백업이 서버 디스크를 가득 채울 수 있음 | 덤프 전에 정리하고 남은 공간을 검사하도록 백업 방식을 바꿈 |
+| AI 팀 패키지를 바꿀 때마다 주고받는 값이 어긋날 수 있음 | 연동 계약 예시를 만들어 백엔드 테스트와 AI 팀 검사가 같은 예시로 확인 |
 
-**서비스**
-- 서울 마포구 급속 충전소 66곳(충전기 176기)의 상태를 5분 간격으로 모아 XGBoost로 혼잡도와 대기 시간 예측
-- 이동 시간과 예측 결과를 합쳐 충전소 Top 3 추천, 마포구 밖 서울은 지금 상태 기준으로 추천
-- 전국 고속도로 휴게소 충전소 조회, 운영자 웹 대시보드(서울 구별 이용률, 충전기 목록)
+2026년 9월부터 12월까지 PR 88개를 머지했습니다(브랜치 동기화 PR 제외).
 
-**내가 한 일**
-- 공공 API에서 충전기 상태를 5분 간격으로 모으는 수집기를 만들어 EC2에서 운영, 서울 급속 충전기 약 3,500기(지도 실시간 표시용)와 전국 고속도로 휴게소까지 수집 범위 확대
-- 수집 회차마다 실행 이력을 남기고 실패 회차는 결측 처리, 3회 연속 실패하거나 15분 동안 성공이 없으면 Discord 알림
-- FastAPI로 충전소 조회, 추천, 길찾기, 운영자 대시보드 API 구현, 길찾기는 IP별 호출 제한과 하루 예산으로 외부 API 비용 관리
-- AI 팀 모델 연동: 수집 회차마다 예측용 체크포인트를 갱신하는 producer 서버, ML 컨테이너의 읽기 전용 DB 접근, 백엔드 테스트와 AI 팀 검사가 함께 쓰는 연동 계약 예시
-- Docker Compose와 Nginx로 EC2 배포, Let's Encrypt로 HTTPS 적용, GitHub Actions로 백엔드 PR 검사
-- 느려진 운영자 대시보드를 인덱스 추가, Redis 집계 저장, gzip 응답 캐시로 개선
-- 2026년 9월부터 12월까지 PR 88개 머지 (브랜치 동기화 PR 제외)
+### [SmartBin](https://github.com/jangseungmin-dev/smartbin-web)
 
-<br/>
+`2026.05` `팀 프로젝트` `웹 기능 담당`
 
-### 🗑️ SmartBin — 스마트 쓰레기통 관제 대시보드
+스마트 쓰레기통의 적재율과 수거 트럭을 모니터링하는 관제 대시보드입니다.
+ASP.NET Core Blazor로 만들고 Supabase에서 데이터를 읽으며, Unity WebGL 시뮬레이션을 화면 안에 띄웁니다.
 
-쓰레기통 적재율과 수거 트럭을 모니터링하고, Unity WebGL 시뮬레이션을 대시보드 안에 띄워 보여주는 웹 애플리케이션입니다.
-
-| | |
-|---|---|
-| **형태** | 팀 프로젝트, 2026.05 |
-| **역할** | 웹 기능 구현 (Supabase 연동, WebGL 연동, 알림 센터) |
-| **Stack** | C#, ASP.NET Core 8 (Blazor), Supabase, Unity WebGL |
-| **Links** | [Repository](https://github.com/jangseungmin-dev/smartbin-web) |
-
-**내가 한 일**
 - Supabase를 연동하고 대시보드, 쓰레기통, 수거 트럭 목록과 상세 페이지 구현
-- Unity WebGL 화면을 iframe 하나로 유지해 페이지를 옮겨도 시뮬레이션 상태가 남게 하고, 상세 페이지에 들어가면 해당 쓰레기통이나 트럭으로 카메라 이동
-- 적재율이 70%나 90%를 넘으면 알림을 만들고 읽지 않은 알림 수를 사이드바에 표시하는 알림 센터 구현
+- 페이지를 옮겨도 Unity가 다시 로드되지 않도록 iframe 하나를 앱 전체에서 유지하고 페이지마다 위치만 옮겨 붙임. 상세 페이지에 들어가면 해당 쓰레기통이나 트럭으로 카메라 이동
+- 5초마다 적재율을 확인해 70%나 90%를 넘으면 알림을 만들고, 읽지 않은 알림 수를 사이드바에 표시
 
-<br/>
+## 기술
 
-## Tech Stack
-
-| | |
-|---|---|
-| **Backend** | <img src="https://skillicons.dev/icons?i=python,fastapi,cs,dotnet" height="40"/> &nbsp; + SQLAlchemy, Alembic, EF Core |
-| **Database** | <img src="https://skillicons.dev/icons?i=postgres,redis,supabase" height="40"/> |
-| **Infra** | <img src="https://skillicons.dev/icons?i=aws,docker,nginx,githubactions" height="40"/> &nbsp; + Let's Encrypt |
-| **써본 적 있음** | <img src="https://skillicons.dev/icons?i=react,ts" height="40"/> |
-| **Collaboration** | <img src="https://skillicons.dev/icons?i=git,github,discord" height="40"/> |
-
-<br/>
-
-## Now
-
-- EV Flow 백엔드와 서버 운영
-
-<br/>
-
-## Links
-
-<a href="https://apps.apple.com/kr/app/id6838172836"><img src="https://img.shields.io/badge/EV_Flow_App_Store-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"/></a>
-<a href="https://evflowkr.app"><img src="https://img.shields.io/badge/EV_Flow_Web-0F766E?style=for-the-badge&logoColor=white"/></a>
+- **서버** &nbsp; ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white) ![Alembic](https://img.shields.io/badge/Alembic-4B5563?style=flat-square) ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square) ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![EF Core](https://img.shields.io/badge/EF_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+- **데이터** &nbsp; ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-FF4438?style=flat-square&logo=redis&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+- **인프라** &nbsp; ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Let's Encrypt](https://img.shields.io/badge/Let%27s_Encrypt-003A70?style=flat-square&logo=letsencrypt&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+- **그 밖에** &nbsp; ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
